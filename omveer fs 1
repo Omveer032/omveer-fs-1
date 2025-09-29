@@ -1,0 +1,113 @@
+const readline = require("readline");
+
+const rl = readline.createInterface({
+  input: process.stdin,
+  output: process.stdout,
+});
+
+let employees = [];
+
+function showMenu() {
+  console.log("\n--- Employee Management System ---");
+  console.log("1. Add Employee");
+  console.log("2. Update Employee by ID");
+  console.log("3. Remove Employee by ID");
+  console.log("4. Search Employee by ID");
+  console.log("5. Display All Employees");
+  console.log("0. Exit");
+  rl.question("Choose an option: ", handleMenu);
+}
+
+function handleMenu(choice) {
+  switch (choice.trim()) {
+    case "1":
+      addEmployee();
+      break;
+    case "2":
+      updateEmployee();
+      break;
+    case "3":
+      removeEmployee();
+      break;
+    case "4":
+      searchEmployee();
+      break;
+    case "5":
+      displayEmployees();
+      break;
+    case "0":
+      console.log("Exiting... Goodbye!");
+      rl.close();
+      break;
+    default:
+      console.log("Invalid option. Try again.");
+      showMenu();
+  }
+}
+
+function addEmployee() {
+  rl.question("Enter Employee ID: ", (id) => {
+    rl.question("Enter Employee Name: ", (name) => {
+      rl.question("Enter Employee Salary: ", (salary) => {
+        employees.push({ id, name, salary: parseFloat(salary) });
+        console.log("Employee Added Successfully!");
+        showMenu();
+      });
+    });
+  });
+}
+
+function updateEmployee() {
+  rl.question("Enter Employee ID to Update: ", (id) => {
+    let emp = employees.find((e) => e.id === id);
+    if (emp) {
+      rl.question("Enter New Name: ", (name) => {
+        rl.question("Enter New Salary: ", (salary) => {
+          emp.name = name;
+          emp.salary = parseFloat(salary);
+          console.log("Employee Updated Successfully!");
+          showMenu();
+        });
+      });
+    } else {
+      console.log("Employee Not Found!");
+      showMenu();
+    }
+  });
+}
+
+function removeEmployee() {
+  rl.question("Enter Employee ID to Remove: ", (id) => {
+    let index = employees.findIndex((e) => e.id === id);
+    if (index !== -1) {
+      employees.splice(index, 1);
+      console.log("Employee Removed Successfully!");
+    } else {
+      console.log("Employee Not Found!");
+    }
+    showMenu();
+  });
+}
+
+function searchEmployee() {
+  rl.question("Enter Employee ID to Search: ", (id) => {
+    let emp = employees.find((e) => e.id === id);
+    if (emp) {
+      console.log("Employee Found:", emp);
+    } else {
+      console.log("Employee Not Found!");
+    }
+    showMenu();
+  });
+}
+
+function displayEmployees() {
+  if (employees.length === 0) {
+    console.log("No Employees Found.");
+  } else {
+    console.table(employees);
+  }
+  showMenu();
+}
+
+showMenu();
